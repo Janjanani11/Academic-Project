@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Veterinary Doctor Registration</title>
+    <link rel="stylesheet" href="sty2.css">
+</head>
+<body>
+<div class="image-container">
+        <img src="vet.jpg" alt="Combined Image">
+    </div>
+
+    <div class="form-container">
+        <h2>Veterinary Doctor Registration</h2>
+           <form id="registrationForm" action="vpr1.php" method="post" enctype="multipart/form-data">
+            <label for="name">Name*:</label>
+            <input type="text" name="name" required>
+
+            <label for="email">Email*:</label>
+            <input type="email" name="email" required>
+
+            <label for="phone">Phone*:</label>
+            <input type="tel" name="phone" required>
+
+            <label for="qualification">Qualification*:</label>
+            <input type="text" name="qualification" required>
+
+            <label for="specialization">Specialization:</label>
+            <select name="specialization">
+                <option value="" disabled selected>Select Specialization</option>
+                <option value="cattle">Cattle Health</option>
+                <option value="reproduction">Reproduction</option>
+                <option value="nutrition">Nutrition</option>
+                <option value="disease_prevention">Disease Prevention</option>
+                <option value="surgery">Surgery</option>
+                <option value="diagnostics">Diagnostics</option>
+                <option value="herd_management">Herd Management</option>
+                <option value="vaccination">Vaccination</option>
+                <option value="parasitology">Parasitology</option>
+                <option value="animal_welfare">Animal Welfare</option>
+            </select>
+
+            <label for="experience">Experience (years)*:</label>
+            <input type="number" name="experience" id="experienceField" required>
+
+            <div id="workedPlaceField" style="display: none;">
+                <label for="worked_place">Worked Hospital or Clinic Name*:</label>
+                <input type="text" name="worked_place">
+            </div>
+
+            <div id="experienceDocumentField" style="display: none;">
+                <label for="experience_document">Upload Document Proof for Experience*:</label>
+                <input type="file" name="experience_document" accept=".pdf, .jpg, .jpeg, .png">
+            </div>
+
+            <label for="photo">Upload Doctor's Photo*:</label>
+            <input type="file" name="photo" accept=".jpg, .jpeg, .png" required>
+
+            <label for="signature">Upload Doctor's Signature*:</label>
+            <input type="file" name="signature" accept=".jpg, .jpeg, .png" required>
+
+            <label for="id_proof">Upload ID Proof*:</label>
+            <input type="file" name="id_proof" accept=".pdf, .jpg, .jpeg, .png, .avif" required>
+
+            <div class="form-buttons">
+                <input type="submit" value="Submit">
+                <input type="reset" value="Reset">
+            </div>
+        </form>
+        
+<script>
+        document.addEventListener("DOMContentLoaded", function () {
+            document.getElementById('experienceField').addEventListener('input', function () {
+                var experienceValue = this.value;
+                var workedPlaceField = document.getElementById('workedPlaceField');
+                var experienceDocumentField = document.getElementById('experienceDocumentField');
+
+                if (experienceValue > 0) {
+                    workedPlaceField.style.display = 'block';
+                    experienceDocumentField.style.display = 'block';
+                } else {
+                    workedPlaceField.style.display = 'none';
+                    experienceDocumentField.style.display = 'none';
+                }
+            });
+
+            document.getElementById('registrationForm').addEventListener('submit', function (event) {
+                var phoneInput = document.querySelector('input[name="phone"]');
+                var specializationInput = document.querySelector('select[name="specialization"]');
+                var experienceDocumentInput = document.querySelector('input[name="experience_document"]');
+                var experienceValue = parseInt(document.getElementById('experienceField').value);
+
+                if (phoneInput.value.length !== 10 || isNaN(phoneInput.value)) {
+                    alert('Please enter a valid 10-digit phone number.');
+                    event.preventDefault();
+                }
+
+                if (specializationInput.value === "") {
+                    alert('Please select a specialization.');
+                    event.preventDefault();
+                }
+
+                if (experienceValue > 0) {
+                    var workedPlaceInput = document.querySelector('input[name="worked_place"]');
+                    if (workedPlaceInput.value.trim() === "") {
+                        alert('Please fill in the hospital or clinic name.');
+                        event.preventDefault();
+                    }
+
+                    if (experienceDocumentInput.files.length === 0) {
+                        alert('Please upload a document (PDF or image) for experience.');
+                        event.preventDefault();
+                    }
+                }
+            });
+        });
+    </script>
+
+
+</body>
+</html>

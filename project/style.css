@@ -1,0 +1,51 @@
+
+
+header {
+    text-align: center;
+    padding: 2em;
+}
+
+.center-form {
+    max-width: 300px;
+    margin: auto;
+    background-color: white;
+    padding: 20px;
+    border-radius: 5px;
+    box-shadow: inset 0 0 15px #000000;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-bottom: 2px solid black;
+    margin-bottom: 10px;
+    box-sizing: border-box;
+}
+
+button {
+    background-color: D6EAF3;
+    color: red;
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+
+.navigation-button {
+    display: block;
+    margin-top: 10px;
+    text-align: center;
+    text-decoration: bold;
+    color: red;
+}
+
+
+.landing-section {
+    text-align: center;
+    margin-top: 50px;
+box-shadow: inset 0 0 10px #000000;
+    background-color:  D6EAF3;
+}
+

@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vet Services</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+             background-image: url('i5.jfif');
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  background-position: center; 
+            margin: 0;
+            padding: 0;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+       
+
+        section {
+            margin: 20px;
+            text-align: center;
+        }
+
+        h2 {
+    color: #008080;
+    font-size: 2em; /* Increase font size for emphasis */
+    text-transform: uppercase; /* Convert text to uppercase */
+    margin-bottom: 20px; /* Add some bottom margin for spacing */
+    border-bottom: 2px solid #008080; /* Add a bottom border for decoration */
+    padding-bottom: 10px; /* Add padding to space out the text from the border */
+    text-align: center; /* Center align the heading */
+background-color: #16E2F5;
+            padding: 20px;
+            color: black;
+
+  width: 500px;
+  height: 50px;
+  position: relative;
+  animation: mymove 5s infinite;
+  animation-delay: 1s;
+}
+
+@keyframes mymove {
+  from {left: 0px;}
+  to {left: 400px;}
+}
+          
+
+
+        .services {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+           line-height:1.6;
+        }
+
+        .service {
+            width: 30%;
+            padding: 20px;
+            margin: 10px;
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 0 40px rgba(0, 0, 0, 0.1);
+            text-align: center;
+      border: 2px solid black;
+        }
+
+        .service img {
+            width: 100%;
+            border-radius: 5px;
+            margin-bottom: 10px;
+        }
+
+        .service h3 {
+            background-color: #16E2F5;
+            font-size: 1.2em;
+            margin-bottom: 10px;
+            color: black;
+            font-style:bold;
+        }
+
+        .service p {
+            color: black;
+        }
+
+        .read-more-button {
+            background-color: #16E2F5;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            padding: 5px 10px;
+            text-decoration: none;
+        }
+
+        .popup {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            z-index: 2;
+        }
+
+        .popup-content {
+            margin: 10px;
+            color:black;
+            line-height:1.6;
+            background-color:#16E2F5;
+            padding:10px;
+
+        }
+
+        .close-button {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            cursor: pointer;
+            color: #008080;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+
+<body>
+
+    
+    <section>
+        <h2>Our Services</h2>
+        <div class="services">
+            <div class="service">
+                <h3>Vaccination</h3>
+                <p>Ensure the well-being of your cattle by providing them with essential vaccinations. </p><br>
+                <a href="#" class="read-more-button" onclick="openPopup('v1')">Read More</a>
+            </div>
+            <div class="service">
+                <h3>Regular Checkup</h3>
+                <p>Keep your cattle in optimal health with routine checkups. </p><br>
+                <a href="#" class="read-more-button" onclick="openPopup('v2')">Read More</a>
+            </div>
+            <div class="service">
+                <h3>Surgery</h3>
+                <p>When surgical intervention is necessary, trust our skilled veterinary surgeons to provide expert care. </p><br>
+                <a href="#" class="read-more-button" onclick="openPopup('v3')">Read More</a>
+            </div>
+            <div class="service">
+                <h3>Reproduction Services</h3>
+                <p>Our specialized reproduction services cater to the unique needs of animal breeding. </p><br>
+            <a href="#" class="read-more-button" onclick="openPopup('v4')">Read More</a>
+            </div>
+            <div class="service">
+                <h3>Nutritional Counseling</h3>
+                <p>Proper nutrition is vital for the health and longevity of your pets. </p><br>
+            <a href="#" class="read-more-button" onclick="openPopup('v5')">Read More</a>
+            </div>
+            <div class="service">
+                <h3>Disease Prevention</h3>
+                <p>Proper nutrition is vital for the health and longevity of your pets. </p><br>
+            <a href="#" class="read-more-button" onclick="openPopup('v6')">Read More</a>
+           </div>
+            <div class="service">
+                <h3>Diagnostics</h3>
+                <p>Receive accurate and timely diagnoses with our advanced diagnostic services. </p><br>
+            <a href="#" class="read-more-button" onclick="openPopup('v7')">Read More</a>
+             </div>
+            <div class="service">
+                <h3>Herd Management</h3>
+                <p>For livestock owners, efficient herd management is essential.</p><br>
+           <a href="#" class="read-more-button" onclick="openPopup('v8')">Read More</a>
+            </div>
+            <div class="service">
+                <h3>Emergency Care</h3>
+                <p>In times of unexpected emergencies, our veterinary team is ready to provide urgent care for your pets. </p><br>
+            <a href="#" class="read-more-button" onclick="openPopup('v9')">Read More</a>
+        </div>
+            <div class="service">
+                <h3>Other Cattle Services</h3>
+                <p>Tailored to the unique needs of cattle, our additional services encompass a range of healthcare solutions. </p><br>
+            <a href="#" class="read-more-button" onclick="openPopup('v10')">Read More</a>
+            </div>
+        </div>
+    </section>
+
+        
+
+    <div class="popup" id="v1">
+        <span class="close-button" onclick="closePopup('v1')">X</span>
+        <div class="popup-content">
+            <h3>Vaccination</h3>
+            <p>Ensure the well-being of your pets by providing them with essential vaccinations. Our expert veterinarians will guide you through the vaccination process, tailoring it to your pet's specific needs. Protect your furry friends from a range of diseases and ensure a healthy life.</p>
+        </div>
+    </div>
+
+    <div class="popup" id="v2">
+        <span class="close-button" onclick="closePopup('v2')">X</span>
+        <div class="popup-content">
+            <h3>Regular Checkup</h3>
+            <p>Keep your pets in optimal health with routine checkups. Our experienced vets will conduct thorough examinations to detect and prevent any potential health issues early on. Regular checkups are essential for maintaining your pet's overall well-being and addressing concerns promptly.</p>
+        </div>
+    </div>
+    <div class="popup" id="v3">
+        <span class="close-button" onclick="closePopup('v3')">X</span>
+        <div class="popup-content">
+            <h3>Surgery</h3>
+            <p>When surgical intervention is necessary, trust our skilled veterinary surgeons to provide expert care. Whether it's a routine procedure or a complex surgery, our team is equipped to handle various surgical requirements for the well-being of your pets.</p>
+        </div>
+    </div>
+
+    <div class="popup" id="v4">
+        <span class="close-button" onclick="closePopup('v4')">X</span>
+        <div class="popup-content">
+            <h3>Reproduction Services</h3>
+            <p>Our specialized reproduction services cater to the unique needs of animal breeding. From fertility assessments to assisted reproduction techniques, our veterinarians offer comprehensive support to ensure successful breeding programs.</p>
+        </div>
+    </div>
+
+<div class="popup" id="v5">
+        <span class="close-button" onclick="closePopup('v5')">X</span>
+        <div class="popup-content">
+            <h3>Nutritional Counselling</h3>
+            <p>Proper nutrition is vital for the health and longevity of your pets. Our nutritional counseling services provide personalized guidance on dietary requirements, helping you make informed choices to keep your pets well-nourished and thriving.</p>
+        </div>
+    </div>
+ 
+<div class="popup" id="v6">
+        <span class="close-button" onclick="closePopup('v6')">X</span>
+        <div class="popup-content">
+            <h3>Disease Prevention</h3>
+            <p>Proper nutrition is vital for the health and longevity of your pets. Our nutritional counseling services provide personalized guidance on dietary requirements, helping you make informed choices to keep your pets well-nourished and thriving.</p>
+        </div>
+    </div>
+
+<div class="popup" id="v7">
+        <span class="close-button" onclick="closePopup('v7')">X</span>
+        <div class="popup-content">
+            <h3>Diagnostics</h3>
+            <p>Receive accurate and timely diagnoses with our advanced diagnostic services. From laboratory tests to imaging procedures, our veterinary team utilizes state-of-the-art technology to identify and understand health issues, facilitating effective treatment plans.</p>
+        </div>
+    </div>
+
+<div class="popup" id="v8">
+        <span class="close-button" onclick="closePopup('v8')">X</span>
+        <div class="popup-content">
+            <h3>Herd Management</h3>
+            <p>For livestock owners, efficient herd management is essential. Our veterinarians specialize in providing guidance on herd health, nutrition, and disease management to ensure the well-being and productivity of your livestock.</p>
+        </div>
+    </div>
+
+<div class="popup" id="v9">
+        <span class="close-button" onclick="closePopup('v9')">X</span>
+        <div class="popup-content">
+            <h3>Emergency Care</h3>
+            <p>In times of unexpected emergencies, our veterinary team is ready to provide urgent care for your pets. Our emergency services are available to address critical situations promptly, offering the support and medical attention your pets need.</p>
+        </div>
+    </div>
+
+<div class="popup" id="v10">
+        <span class="close-button" onclick="closePopup('v10')">X</span>
+        <div class="popup-content">
+            <h3>Other Cattle Services</h3>
+            <p>Tailored to the unique needs of cattle, our additional services encompass a range of healthcare solutions. From nutritional planning to disease management, our veterinary team is dedicated to supporting the health and productivity of your cattle.</p>
+        </div>
+    </div>
+
+
+
+
+    
+
+    <script>
+        function openPopup(serviceId) {
+            document.getElementById(serviceId).style.display = 'block';
+        }
+
+        function closePopup(serviceId) {
+            document.getElementById(serviceId).style.display = 'none';
+        }
+    </script>
+
+</body>
+
+</html>

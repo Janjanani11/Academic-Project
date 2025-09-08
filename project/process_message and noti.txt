@@ -1,0 +1,133 @@
+process_message.php
+
+<?php
+$servername = "localhost";
+$username = "root";
+$password = "";
+$dbname = "mydb";
+
+// Create connection
+$conn = new mysqli($servername, $username, $password, $dbname);
+
+// Check connection
+if ($conn->connect_error) {
+    die(json_encode(["status" => "error", "message" => "Connection failed: " . $conn->connect_error]));
+}
+
+// Process submitted message from the form
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+    $message = $_POST["message"];
+    $message = htmlspecialchars($message);
+
+    // Save the message to the database (you may need to create a 'messages' table)
+    $insertSql = "INSERT INTO messages (content) VALUES ('$message')";
+    if ($conn->query($insertSql) === TRUE) {
+        // Trigger notification for new message and get the list of user IDs
+        $userIds = notifyAllUsers($message);
+
+        // Return a response for success
+        echo "<div class='success-message'>Message saved to the database successfully. <span class='tick-icon'>&#10004;</span></div>";
+
+        // Display prompt boxes with user IDs
+        if (!empty($userIds)) {
+            echo "<script>";
+            foreach ($userIds as $userId) {
+                echo "alert('Message sent to User ID $userId');";
+            }
+            echo "</script>";
+        }
+    } else {
+        // Return a response for error
+        echo "<div class='error-message'>Error: Message not saved to the database.</div>";
+    }
+} else {
+    // Return a response for form submission error
+    echo "<div class='error-message'>Invalid form submission</div>";
+}
+
+// Close the database connection
+$conn->close();
+
+// Function to send notification
+function sendNotification($userId, $message) {
+    // Implement your notification sending logic here (e.g., email, in-app, push notification)
+    // For simplicity, we'll just print a message for demonstration purposes.
+    echo "Sending notification to User ID $userId: \"$message\"\n";
+}
+
+// Function to notify all users about new message
+function notifyAllUsers($message) {
+    global $conn;
+
+    $sql = "SELECT id FROM users";
+    $result = $conn->query($sql);
+
+    $userIds = []; // Array to store user IDs for the response
+
+    if ($result->num_rows > 0) {
+        while ($row = $result->fetch_assoc()) {
+            $userId = $row['id'];
+            sendNotification($userId, $message);
+            $userIds[] = $userId; // Add user ID to the array
+        }
+    }
+
+    return $userIds;
+}
+?>
+
+
+
+noti.php
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Send Message</title>
+    <style>
+        .success-message {
+            color: green;
+            font-size: 24px;
+        }
+        .tick-icon {
+            color: green;
+            font-size: 48px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Send a Message</h1>
+    <form id="messageForm" action="process_message.php" method="post">
+        <label for="message">Message:</label>
+        <textarea id="message" name="message" rows="4" cols="50"></textarea>
+        <br>
+        <input type="submit" value="Send Message">
+    </form>
+
+    <div id="notification"></div>
+
+    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+    <script>
+        $(document).ready(function() {
+            $('#messageForm').submit(function(e) {
+                e.preventDefault();
+
+                $.ajax({
+                    type: 'POST',
+                    url: 'process_message.php',
+                    data: $(this).serialize(),
+                    success: function(response) {
+                        // Display the response message
+                        $('#notification').html(response);
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

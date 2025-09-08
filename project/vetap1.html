@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VET APPOINTMENT BOOKING</title>
+    <style>
+     
+    body {
+        font-family: 'Arial', sans-serif;
+        background-color: #f4f4f4;
+        margin: 0;
+        padding: 0;
+        color: #333;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 100vh;
+    }
+
+    .form-container {
+        width: 80%;
+        max-width: 500px;
+        margin: auto;
+        padding: 20px;
+        background-color: #fff;
+        border-radius: 10px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
+
+    h2 {
+        text-align: center;
+        color: #008080;
+    }
+
+    label {
+        display: flex;
+        align-items: center;
+        margin-bottom: 8px;
+        color: #555;
+        margin-top: 15px;
+    }
+
+    input[type="checkbox"],
+    input[type="radio"] {
+        vertical-align: middle;
+    }
+
+    input,
+    select,
+    textarea {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 15px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        box-sizing: border-box;
+    }
+
+
+
+
+        input[type="submit"],
+        input[type="reset"] {
+            width: 48%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 15px;
+        }
+
+        input[type="submit"] {
+            background-color: #008080;
+            color: #fff;
+        }
+
+        input[type="reset"] {
+            background-color: #ddd;
+            color: #333;
+        }
+
+        input[type="submit"]:hover,
+        input[type="reset"]:hover {
+            opacity: 0.8;
+        }
+
+        #otherReasonField {
+            display: none;
+        }
+
+        .error {
+            color: red;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h2>VET APPOINTMENT BOOKING</h2>
+        <form id="appointmentForm" action="vetapprocess.php" method="post">
+            <label for="name">NAME*:</label>
+            <input type="text" name="name" required>
+
+            <label for="email">EMAIL*:</label>
+            <input type="email" name="email" required>
+
+            <label for="phone">CONTACT NUMBER*:</label>
+            <input type="tel" name="phone" pattern="[0-9]{10}" required>
+            <span class="error" id="phoneError"></span>
+
+            <label for="alt_phone">ALTERNATE CONTACT NUMBER:</label>
+            <input type="tel" name="alt_phone" pattern="[0-9]{10}">
+            
+             <label for="docid">VET ID*:</label>
+            <input type="number" name="docid" required>
+            
+
+            <label for="reason">REASON FOR APPOINTMENT*:</label>
+            <input type="checkbox" name="reason[]" value="vaccination"> Vaccination
+            <input type="checkbox" name="reason[]" value="checkup"> Regular Checkup
+            <input type="checkbox" name="reason[]" value="surgery"> Surgery
+            <input type="checkbox" name="reason[]" value="reproduction"> Reproduction
+            <input type="checkbox" name="reason[]" value="nutrition"> Nutrition
+            <input type="checkbox" name="reason[]" value="disease_prevention"> Disease Prevention
+            <input type="checkbox" name="reason[]" value="diagnostics"> Diagnostics
+            <input type="checkbox" name="reason[]" value="herd_management"> Herd Management
+            <input type="checkbox" name="reason[]" value="emergency"> Emergency
+            <input type="checkbox" name="reason[]" value="other"> Other
+
+            <div id="otherReasonField">
+                <label for="other_reason">Other Reason*:</label>
+                <textarea name="other_reason" placeholder="Enter your reason"></textarea>
+            </div>
+
+            <label for="appointment_date">APPOINTMENT DATE*:</label>
+            <input type="date" name="appointment_date" required>
+
+            <label>TIME SLOT*:</label>
+            <div>
+                <input type="radio" name="time_slot" value="10am-11am"> 10 am to 11 am
+                <input type="radio" name="time_slot" value="12pm-1pm"> 12 pm to 1 pm
+                <input type="radio" name="time_slot" value="2pm-3pm"> 2 pm to 3 pm
+                <input type="radio" name="time_slot" value="3pm-4pm"> 3 pm to 4 pm
+            </div>
+
+            <label for="comments">COMMENTS:</label>
+            <textarea name="comments" rows="4"></textarea>
+
+            <div class="form-buttons">
+                <input type="submit" value="Submit">
+                <input type="reset" value="Reset">
+            </div>
+        </form>
+    </div>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            var form = document.getElementById("appointmentForm");
+            var otherReasonField = document.getElementById("otherReasonField");
+            var phoneInput = document.querySelector('input[name="phone"]');
+            var phoneError = document.getElementById("phoneError");
+
+            var bookedDates = [];
+            var bookedTimeSlots = [];
+
+            form.addEventListener("submit", function (event) {
+                if (!validateForm()) {
+                    event.preventDefault();
+                }
+            });
+
+            form.addEventListener("change", function (event) {
+                if (event.target.name === "reason[]" && event.target.value === "other") {
+                    otherReasonField.style.display = event.target.checked ? "block" : "none";
+                }
+            });
+
+            phoneInput.addEventListener("input", function () {
+                validatePhoneNumber();
+            });
+
+            function validateForm() {
+                var isValid = true;
+
+                // Validate email
+                var emailInput = document.querySelector('input[name="email"]');
+                if (!validateEmail(emailInput.value)) {
+                    alert('Please enter a valid email address.');
+                    isValid = false;
+                }
+
+                // Validate phone numbers
+                if (!validatePhoneNumber()) {
+                    isValid = false;
+                }
+
+                // Validate reason for appointment
+                var reasonCheckboxes = document.querySelectorAll('input[name^="reason"]');
+                var reasonChecked = Array.from(reasonCheckboxes).some(checkbox => checkbox.checked);
+
+                if (!reasonChecked) {
+                    alert('Please select at least one reason for the appointment.');
+                    isValid = false;
+                }
+
+                // Validate appointment date
+                var appointmentDateInput = document.querySelector('input[name="appointment_date"]');
+                if (!validateAppointmentDate(appointmentDateInput.value)) {
+                    isValid = false;
+                }
+
+                // Validate time slot
+                var timeSlotRadios = document.querySelectorAll('input[name="time_slot"]');
+                var timeSlotChecked = Array.from(timeSlotRadios).some(radio => radio.checked);
+
+                if (!timeSlotChecked) {
+                    alert('Please select a time slot for the appointment.');
+                    isValid = false;
+                }
+
+                return isValid;
+            }
+
+            function validateEmail(email) {
+                var emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                return emailRegex.test(email);
+            }
+
+            function validatePhoneNumber() {
+                var phoneRegex = /^\d{10}$/;
+                var isValid = phoneRegex.test(phoneInput.value);
+
+                if (!isValid) {
+                    phoneError.textContent = "Phone number must be exactly 10 digits.";
+                } else {
+                    phoneError.textContent = "";
+                }
+
+                return isValid;
+            }
+
+            function validateAppointmentDate(appointmentDate) {
+                var today = new Date();
+                var selectedDate = new Date(appointmentDate);
+
+                if (selectedDate < today) {
+                    alert('Appointment date must be in the future.');
+                    return false;
+                }
+
+                // If the date is valid, add it to the booked dates
+                bookedDates.push(appointmentDate);
+
+                // Validate time slot availability
+                var timeSlotRadios = document.querySelectorAll('input[name="time_slot"]');
+                var selectedTimeSlot = Array.from(timeSlotRadios).find(radio => radio.checked);
+
+                if (selectedTimeSlot && bookedTimeSlots.includes(selectedTimeSlot.value)) {
+                    alert('Sorry, the selected time slot is not available. Please choose another time slot.');
+                    return false;
+                }
+
+                // If the time slot is valid, add it to the booked time slots
+                if (selectedTimeSlot) {
+                    bookedTimeSlots.push(selectedTimeSlot.value);
+                }
+
+                return true;
+            }
+        });
+    </script>
+</body>
+</html>
